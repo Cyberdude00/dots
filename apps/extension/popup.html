@@ -15,6 +15,18 @@
       </header>
 
       <div class="popup-body">
+        <div class="drive-card">
+          <div class="drive-row">
+            <span class="drive-title">Google Drive</span>
+            <span id="driveState" class="pill">Checking…</span>
+          </div>
+          <p id="driveAccount" class="drive-account">Connect your account to enable cloud snapshots.</p>
+          <div class="drive-actions">
+            <button id="connectDriveBtn" class="btn-drive">Connect Drive</button>
+            <button id="disconnectDriveBtn" class="btn-drive ghost" hidden>Disconnect</button>
+          </div>
+        </div>
+
         <!-- Project selector (placeholder for Phase 3) -->
         <div class="field">
           <label for="projectSelect">Project</label>

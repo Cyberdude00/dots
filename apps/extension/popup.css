@@ -49,6 +49,82 @@ body {
 
 .popup-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
 
+.drive-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #10141b;
+  padding: 10px;
+}
+
+.drive-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drive-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.pill.connected {
+  color: var(--success);
+  border-color: var(--success);
+  background: rgba(63, 185, 80, 0.1);
+}
+
+.pill.disconnected {
+  color: #f59e0b;
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.drive-account {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.drive-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-drive {
+  border: none;
+  border-radius: var(--radius);
+  padding: 7px 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-drive.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-drive:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 /* ── Form ───────────────────────────────────────────────────────────────── */
 .field { display: flex; flex-direction: column; gap: 5px; }
 
