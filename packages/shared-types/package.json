@@ -1,5 +1,5 @@
 {
-  "name": "@visual-git/shared-types",
+  "name": "@dots/shared-types",
   "version": "0.1.0",
   "private": true,
   "main": "./src/index.ts",

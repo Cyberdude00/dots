@@ -1,8 +1,8 @@
 /**
- * popup.js — Visual Git Chrome Extension
+ * popup.js — Dots Chrome Extension
  *
  * Responsibilities:
- * 1. On load: fetch projects from the Visual Git API and populate the select.
+ * 1. On load: fetch projects from the Dots API and populate the select.
  * 2. Enable the save button when a project is selected.
  * 3. On save: POST a snapshot to the API and show feedback.
  *

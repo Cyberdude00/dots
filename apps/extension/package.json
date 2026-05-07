@@ -1,8 +1,8 @@
 {
-  "name": "visual-git-extension",
+  "name": "dots-extension",
   "version": "0.1.0",
   "private": true,
-  "description": "Chrome extension for Visual Git – quick snapshot saving",
+  "description": "Chrome extension for Dots – quick snapshot saving",
   "scripts": {
     "build": "echo 'Extension uses plain JS/HTML. No build step required for MV3 popup.'"
   }

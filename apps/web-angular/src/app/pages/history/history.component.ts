@@ -5,7 +5,7 @@ import { ProjectService } from '../../services/project.service';
 import type { Snapshot } from '../../models/snapshot.model';
 
 @Component({
-  selector: 'vg-history',
+  selector: 'dots-history',
   standalone: true,
   imports: [RouterLink],
   template: `

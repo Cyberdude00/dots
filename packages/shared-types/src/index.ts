@@ -1,5 +1,5 @@
 /**
- * Public API of @visual-git/shared-types
+ * Public API of @dots/shared-types
  *
  * Import everything from this barrel file, never from deep paths.
  * This gives us freedom to reorganize internals without breaking consumers.

@@ -1,8 +1,8 @@
 {
-  "name": "visual-git",
+  "name": "dots",
   "version": "0.1.0",
   "private": true,
-  "description": "Visual Git – Collaborative snapshot-based versioning for creative teams",
+  "description": "Dots – Collaborative snapshot-based versioning for creative teams",
   "workspaces": [
     "packages/*",
     "server",

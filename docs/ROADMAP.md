@@ -1,6 +1,6 @@
 # Roadmap
 
-Visual Git is designed to grow from a simple snapshot tool into a full visual collaboration platform for creative teams. Each phase is self-contained and delivers standalone value.
+Dots is designed to grow from a simple snapshot tool into a full visual collaboration platform for creative teams. Each phase is self-contained and delivers standalone value.
 
 ---
 
@@ -34,7 +34,7 @@ Visual Git is designed to grow from a simple snapshot tool into a full visual co
 
 **Storage structure in Drive:**
 ```
-visual-git/
+dots/
   <projectId>/
     project.json          ← project metadata
     snapshots/
@@ -113,7 +113,7 @@ visual-git/
 
 These are explicitly out of scope to maintain focus:
 
-- **Full Git compatibility** — Visual Git is not a Git wrapper. It does not use `.git` internals.
+- **Full Git compatibility** — Dots is not a Git wrapper. It does not use `.git` internals.
 - **Code review workflows** — This is for creative files, not source code.
 - **Self-hosted infrastructure** — Google Drive is the storage layer. No S3, no custom object storage (until later phases).
 - **Mobile apps** — Web + extension first. Mobile is Phase 8+.

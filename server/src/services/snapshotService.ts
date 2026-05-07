@@ -1,6 +1,6 @@
 import { storage } from '../storage/mockStorage';
 import { projectService } from './projectService';
-import type { CreateSnapshotDto } from '@visual-git/shared-types';
+import type { CreateSnapshotDto } from '@dots/shared-types';
 
 export const snapshotService = {
   getByProject: (projectId: string) => storage.getSnapshotsByProject(projectId),

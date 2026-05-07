@@ -12,7 +12,7 @@
     "target": "ES2022",
     "lib": ["ES2022"],
     "paths": {
-      "@visual-git/shared-types": ["./packages/shared-types/src/index.ts"]
+      "@dots/shared-types": ["./packages/shared-types/src/index.ts"]
     }
   }
 }

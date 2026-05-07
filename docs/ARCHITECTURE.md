@@ -2,7 +2,7 @@
 
 ## Overview
 
-Visual Git is a monorepo structured around three pillars:
+Dots is a monorepo structured around three pillars:
 
 1. **A thin backend** that owns data and enforces the storage contract
 2. **An Angular SPA** that provides the full user experience
@@ -15,7 +15,7 @@ Everything is connected by **shared TypeScript types** in `packages/shared-types
 ## Monorepo Structure
 
 ```
-visual-git/
+dots/
 ├── apps/
 │   ├── web-angular/        # Angular 17+ SPA
 │   └── extension/          # Chrome Extension MV3
@@ -27,7 +27,7 @@ visual-git/
 └── package.json            # npm workspaces root
 ```
 
-npm workspaces are used to link packages locally without publishing. `@visual-git/shared-types` is imported by both `server` and `apps/web-angular` and always reflects the latest type definitions.
+npm workspaces are used to link packages locally without publishing. `@dots/shared-types` is imported by both `server` and `apps/web-angular` and always reflects the latest type definitions.
 
 ---
 
@@ -153,7 +153,7 @@ User selects project, clicks save
 
 ### Google Drive (Phase 2)
 
-A `GoogleDriveStorage` class will implement `StorageAdapter`. Snapshots will be serialized to JSON and stored in `visual-git/<projectId>/<snapshotId>.json` inside the user's Drive. The `StorageAdapter` interface already accommodates async operations throughout, so no interface changes are needed.
+A `GoogleDriveStorage` class will implement `StorageAdapter`. Snapshots will be serialized to JSON and stored in `dots/<projectId>/<snapshotId>.json` inside the user's Drive. The `StorageAdapter` interface already accommodates async operations throughout, so no interface changes are needed.
 
 ### Auth (Phase 3)
 

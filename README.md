@@ -1,4 +1,4 @@
-# Visual Git
+# Dots
 
 > Collaborative snapshot-based versioning for creative teams — no Git knowledge required.
 
@@ -6,9 +6,9 @@
 
 ## Vision
 
-Creative teams — designers, photographers, video editors, directors — work with large files and fast-moving projects. They need version control, but they don't need Git. Visual Git gives them the *feeling* of Git (save a version, go back in time, branch ideas) through a dead-simple visual interface.
+Creative teams — designers, photographers, video editors, directors — work with large files and fast-moving projects. They need version control, but they don't need Git. Dots gives them the *feeling* of Git (save a version, go back in time, branch ideas) through a dead-simple visual interface.
 
-The core insight: **creative professionals think in snapshots, not commits.** Visual Git speaks their language.
+The core insight: **creative professionals think in snapshots, not commits.** Dots speaks their language.
 
 ---
 
@@ -27,7 +27,7 @@ The MVP focuses exclusively on proving the core loop:
 ## Repository Structure
 
 ```
-visual-git/
+dots/
 ├── apps/
 │   ├── web-angular/        # Angular 17+ PWA — main user interface
 │   └── extension/          # Chrome Extension MV3 — quick-save from browser
@@ -64,8 +64,8 @@ visual-git/
 ### Install
 
 ```bash
-git clone https://github.com/your-org/visual-git.git
-cd visual-git
+git clone https://github.com/your-org/dots.git
+cd dots
 npm install
 ```
 
@@ -145,7 +145,7 @@ A snapshot is intentionally simple:
 
 ## Google Drive Strategy
 
-In Phase 2, snapshots will be serialized to JSON and stored in a dedicated `visual-git/` folder inside the user's Google Drive. Each project gets a subfolder. Each snapshot is a JSON file.
+In Phase 2, snapshots will be serialized to JSON and stored in a dedicated `dots/` folder inside the user's Google Drive. Each project gets a subfolder. Each snapshot is a JSON file.
 
 This approach:
 - Requires no custom cloud infrastructure

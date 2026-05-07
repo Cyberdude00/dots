@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  selector: 'vg-navbar',
+  selector: 'dots-navbar',
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   template: `
@@ -10,7 +10,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       <div class="container nav-inner">
         <a routerLink="/" class="nav-brand">
           <span class="brand-icon">⬡</span>
-          <span class="brand-name">Visual Git</span>
+          <span class="brand-name">Dots</span>
           <span class="brand-badge">MVP</span>
         </a>
         <div class="nav-links">

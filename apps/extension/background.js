@@ -1,5 +1,5 @@
 /**
- * background.js — Service Worker for Visual Git extension
+ * background.js — Service Worker for Dots extension
  *
  * Currently handles:
  * - Extension install/update lifecycle events
@@ -13,9 +13,9 @@
 
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
-    console.log('[visual-git] Extension installed. Welcome!');
+    console.log('[dots] Extension installed. Welcome!');
   } else if (details.reason === 'update') {
-    console.log(`[visual-git] Extension updated to ${chrome.runtime.getManifest().version}`);
+    console.log(`[dots] Extension updated to ${chrome.runtime.getManifest().version}`);
   }
 });
 

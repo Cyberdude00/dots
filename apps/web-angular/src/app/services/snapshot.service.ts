@@ -2,7 +2,7 @@
  * SnapshotService
  *
  * Handles snapshot creation and retrieval.
- * Saving a snapshot is the core action of Visual Git — it must feel instant.
+ * Saving a snapshot is the core action of Dots — it must feel instant.
  * The service optimistically updates local state before the API call resolves.
  */
 import { Injectable, signal } from '@angular/core';
@@ -74,7 +74,7 @@ export class SnapshotService {
   restoreSnapshot(snapshot: Snapshot): void {
     // Phase 1: just highlights the snapshot as "restored" in the UI.
     // Phase 2+: will trigger a full state reconstruction from storage.
-    console.info('[visual-git] Restore requested for snapshot:', snapshot.id);
+    console.info('[dots] Restore requested for snapshot:', snapshot.id);
     alert(`Snapshot "${snapshot.message}" marked as restored.\n\nFull restore will be available in Phase 2.`);
   }
 }

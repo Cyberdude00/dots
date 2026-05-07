@@ -1,5 +1,5 @@
 import { storage } from '../storage/mockStorage';
-import type { CreateProjectDto, UpdateProjectDto } from '@visual-git/shared-types';
+import type { CreateProjectDto, UpdateProjectDto } from '@dots/shared-types';
 
 export const projectService = {
   getAll: () => storage.getAllProjects(),

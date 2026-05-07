@@ -6,7 +6,7 @@ import { SnapshotService } from '../../services/snapshot.service';
 import type { Project } from '../../models/project.model';
 
 @Component({
-  selector: 'vg-dashboard',
+  selector: 'dots-dashboard',
   standalone: true,
   imports: [RouterLink, FormsModule],
   template: `

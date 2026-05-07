@@ -22,7 +22,7 @@ import type {
   Snapshot,
   CreateSnapshotDto,
   StorageAdapter,
-} from '@visual-git/shared-types';
+} from '@dots/shared-types';
 
 class MockStorage implements StorageAdapter {
   private projects = new Map<string, Project>();

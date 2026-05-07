@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'vg-landing',
+  selector: 'dots-landing',
   standalone: true,
   imports: [RouterLink],
   template: `
@@ -49,7 +49,7 @@ import { RouterLink } from '@angular/router';
         <div class="container">
           <h2 class="section-title">Built to grow.</h2>
           <p class="text-secondary" style="margin-bottom: 2rem">
-            Visual Git starts with snapshots and evolves into a full visual collaboration platform.
+            Dots starts with snapshots and evolves into a full visual collaboration platform.
           </p>
           <div class="phases">
             @for (phase of phases; track phase.label) {

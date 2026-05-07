@@ -1,6 +1,6 @@
 # Snapshot Format
 
-A snapshot is the atomic unit of Visual Git. It represents a complete, self-contained description of a project's state at a given point in time.
+A snapshot is the atomic unit of Dots. It represents a complete, self-contained description of a project's state at a given point in time.
 
 ---
 

@@ -3,11 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
 
 @Component({
-  selector: 'vg-root',
+  selector: 'dots-root',
   standalone: true,
   imports: [RouterOutlet, NavbarComponent],
   template: `
-    <vg-navbar />
+    <dots-navbar />
     <main>
       <router-outlet />
     </main>
