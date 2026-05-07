@@ -11,52 +11,79 @@
       <header class="popup-header">
         <span class="brand-icon">⬡</span>
         <span class="brand-name">Dots</span>
-        <span class="mvp-badge">MVP</span>
+        <button id="refreshBtn" class="icon-btn" title="Refresh status">↻</button>
       </header>
 
       <div class="popup-body">
-        <div class="drive-card">
+
+        <!-- Drive status card -->
+        <div id="driveCard" class="drive-card">
           <div class="drive-row">
-            <span class="drive-title">Google Drive</span>
+            <div class="drive-left">
+              <span id="driveIcon" class="drive-icon">☁</span>
+              <span class="drive-title">Google Drive</span>
+            </div>
             <span id="driveState" class="pill">Checking…</span>
           </div>
-          <p id="driveAccount" class="drive-account">Connect your account to enable cloud snapshots.</p>
-          <div class="drive-actions">
+          <p id="driveAccount" class="drive-account"></p>
+          <div id="driveActions" class="drive-actions">
             <button id="connectDriveBtn" class="btn-drive">Connect Drive</button>
             <button id="disconnectDriveBtn" class="btn-drive ghost" hidden>Disconnect</button>
           </div>
         </div>
 
-        <!-- Project selector (placeholder for Phase 3) -->
+        <!-- Current tab context -->
+        <div id="tabContext" class="tab-context" hidden>
+          <span class="tab-label">Saving from</span>
+          <span id="tabTitle" class="tab-title"></span>
+        </div>
+
+        <!-- Project selector -->
         <div class="field">
           <label for="projectSelect">Project</label>
-          <select id="projectSelect">
-            <option value="">Select a project…</option>
-          </select>
+          <div class="select-wrap">
+            <select id="projectSelect" disabled>
+              <option value="">Loading…</option>
+            </select>
+            <span id="projectsLoader" class="field-spinner" hidden></span>
+          </div>
         </div>
 
         <!-- Snapshot message -->
         <div class="field">
-          <label for="snapshotMessage">Message (optional)</label>
+          <label for="snapshotMessage">
+            Message
+            <span class="label-optional">(optional)</span>
+          </label>
           <input
             type="text"
             id="snapshotMessage"
             placeholder="What changed?"
             maxlength="120"
           />
+          <span id="charCount" class="char-count">0 / 120</span>
         </div>
 
         <!-- Save button -->
         <button id="saveBtn" class="btn-save" disabled>
-          📸 Save Snapshot
+          <span id="saveBtnIcon">📸</span>
+          <span id="saveBtnText">Save Snapshot</span>
+          <span id="saveBtnSpinner" class="btn-spinner" hidden></span>
         </button>
 
         <!-- Status feedback -->
         <div id="status" class="status hidden"></div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="empty-state" hidden>
+          <p>No projects yet.</p>
+          <a href="http://localhost:4200" target="_blank" class="empty-link">Create one in the dashboard →</a>
+        </div>
+
       </div>
 
       <footer class="popup-footer">
-        <a href="http://localhost:4200" target="_blank">Open Dashboard</a>
+        <a href="http://localhost:4200" target="_blank">Open Dashboard ↗</a>
       </footer>
     </div>
 
