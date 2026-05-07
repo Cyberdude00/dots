@@ -5,6 +5,7 @@
     "rootDir": "./src",
     "module": "CommonJS",
     "moduleResolution": "node10",
+    "ignoreDeprecations": "6.0",
     "target": "ES2022"
   },
   "include": ["src/**/*"],
