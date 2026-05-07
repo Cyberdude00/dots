@@ -11,6 +11,7 @@
     "lib": ["ES2022", "dom"],
     "ignoreDeprecations": "6.0",
     "baseUrl": "./",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@dots/shared-types": ["../../packages/shared-types/src/index.ts"]
     }
