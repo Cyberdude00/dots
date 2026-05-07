@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import { googleDriveAuthService } from '../services/googleDriveAuthService';
+import { evictStorageCache } from '../storage/storageFactory';
 
 function getUserId(req: Request): string {
   const fromQuery = req.query['userId'];
@@ -77,6 +78,7 @@ export const integrationController = {
 
   driveDisconnect: (req: Request, res: Response): void => {
     const userId = getUserId(req);
+    evictStorageCache(userId);
     res.json(googleDriveAuthService.disconnect(userId));
   },
 };

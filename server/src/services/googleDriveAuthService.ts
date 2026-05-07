@@ -111,4 +111,8 @@ export const googleDriveAuthService = {
     connections.delete(userId);
     return this.getStatus(userId);
   },
+
+  getTokens(userId: string): Record<string, unknown> | null {
+    return connections.get(userId)?.tokens ?? null;
+  },
 };

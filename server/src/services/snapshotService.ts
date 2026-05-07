@@ -1,17 +1,17 @@
-import { storage } from '../storage/mockStorage';
+import { getStorage } from '../storage/storageFactory';
 import { projectService } from './projectService';
 import type { CreateSnapshotDto } from '@dots/shared-types';
 
 export const snapshotService = {
-  getByProject: (projectId: string) => storage.getSnapshotsByProject(projectId),
+  getByProject: (projectId: string, userId?: string) => getStorage(userId).getSnapshotsByProject(projectId),
 
-  getById: (id: string) => storage.getSnapshotById(id),
+  getById: (id: string, userId?: string) => getStorage(userId).getSnapshotById(id),
 
-  create: async (dto: CreateSnapshotDto) => {
-    const project = await projectService.getById(dto.projectId);
+  create: async (dto: CreateSnapshotDto, userId?: string) => {
+    const project = await projectService.getById(dto.projectId, userId);
     if (!project) throw new Error(`Project ${dto.projectId} not found`);
-    return storage.createSnapshot(dto, project.name);
+    return getStorage(userId).createSnapshot(dto, project.name);
   },
 
-  remove: (id: string) => storage.deleteSnapshot(id),
+  remove: (id: string, userId?: string) => getStorage(userId).deleteSnapshot(id),
 };
