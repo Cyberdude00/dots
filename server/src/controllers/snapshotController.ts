@@ -1,6 +1,11 @@
 import type { Request, Response } from 'express';
 import { snapshotService } from '../services/snapshotService';
 
+function uid(req: Request): string | undefined {
+  const v = req.query['userId'];
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined;
+}
+
 export const snapshotController = {
   create: async (req: Request, res: Response): Promise<void> => {
     const { projectId, message, tags } = req.body as Record<string, unknown>;
@@ -14,7 +19,7 @@ export const snapshotController = {
         message: typeof message === 'string' ? message : undefined,
         tags: Array.isArray(tags) ? (tags as string[]) : [],
         files: [],
-      });
+      }, uid(req));
       res.status(201).json(snapshot);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unknown error';
@@ -23,13 +28,13 @@ export const snapshotController = {
   },
 
   getOne: async (req: Request, res: Response): Promise<void> => {
-    const snapshot = await snapshotService.getById(req.params['id']!);
+    const snapshot = await snapshotService.getById(req.params['id']!, uid(req));
     if (!snapshot) { res.status(404).json({ error: 'Snapshot not found' }); return; }
     res.json(snapshot);
   },
 
   remove: async (req: Request, res: Response): Promise<void> => {
-    const deleted = await snapshotService.remove(req.params['id']!);
+    const deleted = await snapshotService.remove(req.params['id']!, uid(req));
     if (!deleted) { res.status(404).json({ error: 'Snapshot not found' }); return; }
     res.status(204).send();
   },

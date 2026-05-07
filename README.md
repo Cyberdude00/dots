@@ -108,15 +108,15 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a detailed breakdown.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed phases.
 
-| Phase | Focus |
-|-------|-------|
-| 1 | Snapshots, restore, local history |
-| 2 | Google Drive sync |
-| 3 | Users, teams, invites |
-| 4 | Branches |
-| 5 | Visual compare |
-| 6 | Intelligent visual merges |
-| 7 | Media & video workflows |
+| Phase | Focus | Status |
+|-------|-------|--------|
+| 1 | Snapshots, restore, local history | ✅ Done |
+| 2 | Google Drive sync | 🔄 In progress |
+| 3 | Users, teams, invites | Planned |
+| 4 | Branches | Planned |
+| 5 | Visual compare | Planned |
+| 6 | Intelligent visual merges | Planned |
+| 7 | Media & video workflows | Planned |
 
 ---
 
@@ -145,7 +145,16 @@ A snapshot is intentionally simple:
 
 ## Google Drive Strategy
 
-In Phase 2, snapshots will be serialized to JSON and stored in a dedicated `dots/` folder inside the user's Google Drive. Each project gets a subfolder. Each snapshot is a JSON file.
+In Phase 2, snapshots are serialized to JSON and stored in a dedicated `Dots/` folder inside the user's Google Drive. Each project gets a subfolder. Each snapshot is a JSON file.
+
+**Already implemented:**
+- `GoogleDriveStorage` — full `StorageAdapter` implementation backed by Drive
+- `storageFactory` — automatically routes each request to Drive (if connected) or mock storage
+- OAuth 2.0 flow — connect / disconnect from the Chrome extension popup
+- Config validation — server warns on startup if credentials are missing
+- Chrome extension — "Connect Drive" button with live status indicator
+
+**Setup:** See [docs/GOOGLE_OAUTH_SETUP.md](docs/GOOGLE_OAUTH_SETUP.md) for step-by-step Google Cloud Console instructions.
 
 This approach:
 - Requires no custom cloud infrastructure
