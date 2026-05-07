@@ -3,6 +3,7 @@ import cors from 'cors';
 import projectsRouter from './routes/projects';
 import snapshotsRouter from './routes/snapshots';
 import historyRouter from './routes/history';
+import integrationsRouter from './routes/integrations';
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get('/health', (_req, res) => {
 app.use('/projects', projectsRouter);
 app.use('/snapshots', snapshotsRouter);
 app.use('/history', historyRouter);
+app.use('/integrations', integrationsRouter);
 
 // ── 404 handler ──────────────────────────────────────────────────────────────
 app.use((_req, res) => {
