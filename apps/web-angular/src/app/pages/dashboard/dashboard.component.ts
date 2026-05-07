@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
@@ -80,18 +80,39 @@ import type { Project } from '../../models/project.model';
                 <span>{{ project.snapshotCount }} snapshot{{ project.snapshotCount !== 1 ? 's' : '' }}</span>
                 <span>Updated {{ formatDate(project.updatedAt) }}</span>
               </div>
-              <div class="project-actions mt-3">
-                <button
-                  class="btn btn-primary"
-                  (click)="saveSnapshot(project)"
-                  [disabled]="snapshotService.saving()"
-                >
-                  {{ snapshotService.saving() ? 'Saving…' : '📸 Save Snapshot' }}
-                </button>
-                <a [routerLink]="['/history', project.id]" class="btn btn-secondary">
-                  History
-                </a>
-              </div>
+              @if (savingProjectId() === project.id) {
+                <div class="snapshot-form mt-3">
+                  <input
+                    class="input"
+                    [(ngModel)]="snapshotMessage"
+                    placeholder="Describe this snapshot (optional)"
+                    (keydown.enter)="confirmSnapshot(project)"
+                    (keydown.escape)="cancelSnapshot()"
+                    autofocus
+                  />
+                  <div class="project-actions mt-2">
+                    <button class="btn btn-primary" (click)="confirmSnapshot(project)" [disabled]="snapshotService.saving()">
+                      {{ snapshotService.saving() ? 'Saving…' : '✓ Save' }}
+                    </button>
+                    <button class="btn btn-secondary" (click)="cancelSnapshot()">Cancel</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="project-actions mt-3">
+                  <button
+                    class="btn btn-primary"
+                    (click)="startSnapshot(project.id)"
+                  >
+                    📸 Save Snapshot
+                  </button>
+                  <a [routerLink]="['/history', project.id]" class="btn btn-secondary">
+                    History
+                  </a>
+                </div>
+              }
+              @if (lastSavedProjectId() === project.id) {
+                <p class="save-success text-sm mt-2">✅ Snapshot saved!</p>
+              }
             </div>
           }
         </div>
@@ -148,14 +169,19 @@ import type { Project } from '../../models/project.model';
     .tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
     .project-meta { display: flex; justify-content: space-between; }
     .project-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto; }
+    .snapshot-form .input { width: 100%; }
+    .save-success { color: #4caf50; font-weight: 500; }
 
     .empty-state { text-align: center; padding: 3rem; }
   `],
 })
 export class DashboardComponent implements OnInit {
   readonly showNewProject = signal(false);
+  readonly savingProjectId = signal<string | null>(null);
+  readonly lastSavedProjectId = signal<string | null>(null);
   newName = '';
   newDesc = '';
+  snapshotMessage = '';
 
   constructor(
     public projectService: ProjectService,
@@ -181,14 +207,26 @@ export class DashboardComponent implements OnInit {
     this.showNewProject.set(false);
   }
 
-  async saveSnapshot(project: Project): Promise<void> {
-    const message = prompt(`Snapshot message for "${project.name}" (optional):`);
-    if (message === null) return; // user cancelled
+  startSnapshot(projectId: string): void {
+    this.snapshotMessage = '';
+    this.lastSavedProjectId.set(null);
+    this.savingProjectId.set(projectId);
+  }
+
+  cancelSnapshot(): void {
+    this.savingProjectId.set(null);
+    this.snapshotMessage = '';
+  }
+
+  async confirmSnapshot(project: Project): Promise<void> {
     await this.snapshotService.saveSnapshot({
       projectId: project.id,
-      message: message.trim() || undefined,
+      message: this.snapshotMessage.trim() || undefined,
     });
-    // Refresh the project count
+    this.savingProjectId.set(null);
+    this.snapshotMessage = '';
+    this.lastSavedProjectId.set(project.id);
+    setTimeout(() => this.lastSavedProjectId.set(null), 3000);
     await this.projectService.loadProjects();
   }
 

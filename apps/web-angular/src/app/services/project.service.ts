@@ -63,6 +63,16 @@ export class ProjectService {
     }
   }
 
+  async getById(id: string): Promise<Project | undefined> {
+    try {
+      return await firstValueFrom(
+        this.http.get<Project>(`${this.apiBase}/projects/${id}`)
+      );
+    } catch {
+      return this.projects().find((p) => p.id === id);
+    }
+  }
+
   async createProject(dto: CreateProjectDto): Promise<Project> {
     try {
       const project = await firstValueFrom(
