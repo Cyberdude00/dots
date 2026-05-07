@@ -1,0 +1,116 @@
+/* ── Variables ──────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0d0f12;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --success: #3fb950;
+  --danger: #f85149;
+  --radius: 8px;
+  --font: 'Inter', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  width: 300px;
+  min-height: 280px;
+  font-size: 13px;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.popup { display: flex; flex-direction: column; height: 100%; }
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.brand-icon { font-size: 16px; color: var(--accent); }
+.brand-name { font-weight: 600; font-size: 14px; }
+.mvp-badge {
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #0d1117;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 2px;
+}
+
+.popup-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Form ───────────────────────────────────────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+label { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+select, input[type="text"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+select:focus, input[type="text"]:focus { border-color: var(--accent); }
+
+/* ── Save button ────────────────────────────────────────────────────────── */
+.btn-save {
+  margin-top: 4px;
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #0d1117;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn-save:hover:not(:disabled) { background: #79c0ff; }
+.btn-save:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-save.loading { opacity: 0.7; }
+
+/* ── Status ─────────────────────────────────────────────────────────────── */
+.status {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+.status.hidden { display: none; }
+.status.success { background: rgba(63,185,80,0.15); color: var(--success); border: 1px solid var(--success); }
+.status.error { background: rgba(248,81,73,0.15); color: var(--danger); border: 1px solid var(--danger); }
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.popup-footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.popup-footer a {
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.popup-footer a:hover { color: var(--accent); }

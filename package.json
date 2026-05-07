@@ -1,0 +1,25 @@
+{
+  "name": "visual-git",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual Git – Collaborative snapshot-based versioning for creative teams",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "apps/web-angular"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:web": "npm run start --workspace=apps/web-angular",
+    "build": "npm run build --workspaces --if-present",
+    "build:server": "npm run build --workspace=server",
+    "build:web": "npm run build --workspace=apps/web-angular",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5"
+  }
+}

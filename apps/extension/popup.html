@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Git</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-header">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">Visual Git</span>
+        <span class="mvp-badge">MVP</span>
+      </header>
+
+      <div class="popup-body">
+        <!-- Project selector (placeholder for Phase 3) -->
+        <div class="field">
+          <label for="projectSelect">Project</label>
+          <select id="projectSelect">
+            <option value="">Select a project…</option>
+          </select>
+        </div>
+
+        <!-- Snapshot message -->
+        <div class="field">
+          <label for="snapshotMessage">Message (optional)</label>
+          <input
+            type="text"
+            id="snapshotMessage"
+            placeholder="What changed?"
+            maxlength="120"
+          />
+        </div>
+
+        <!-- Save button -->
+        <button id="saveBtn" class="btn-save" disabled>
+          📸 Save Snapshot
+        </button>
+
+        <!-- Status feedback -->
+        <div id="status" class="status hidden"></div>
+      </div>
+
+      <footer class="popup-footer">
+        <a href="http://localhost:4200" target="_blank">Open Dashboard</a>
+      </footer>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
