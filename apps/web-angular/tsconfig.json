@@ -10,6 +10,7 @@
     "target": "ES2022",
     "lib": ["ES2022", "dom"],
     "baseUrl": "./",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@dots/shared-types": ["../../packages/shared-types/src/index.ts"]
     }
